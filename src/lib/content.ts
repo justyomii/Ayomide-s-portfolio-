@@ -9,7 +9,7 @@ export const site = {
   calendly: "https://cal.com/ephrathah-adeyi-lasi83",
   resumeUrl: "/Ephrathah_Adeyi_VA_CV.pdf",
   phone: "+234 815 565 8621",
-  portfolioUrl: "https://ayoadeyi.vercel.app",
+  portfolioUrl: "https://ayoadeyi.xyz",
   location: "Nigeria",
   timezone: "Flexible with European hours",
   copyright: "© 2026 Ephrathah Adeyi Ayomide",
@@ -271,7 +271,7 @@ export const packages = {
       name: "Ongoing retainer",
       tagline: "Steady hands, month after month.",
       description:
-        "Ongoing inbox, calendar, travel, and operations support at a hours-per-month cadence we set together. Weekly Friday note, shared Notion, priority reply within 24 hours.",
+        "Ongoing inbox, calendar, travel, and operations support at an hours-per-month cadence we set together. Weekly Friday note, shared Notion, priority reply within 24 hours.",
       featured: true,
       cta: { label: "Book a discovery call", href: site.calendly },
     },

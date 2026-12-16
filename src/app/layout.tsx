@@ -1,69 +1,75 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import { Toaster } from "sonner";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { StructuredData } from "@/components/StructuredData";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { createSiteMetadata } from "@/lib/site-metadata";
 import "./globals.css";
+import "./portfolio.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const plusJakarta = localFont({
+  src: [
+    {
+      path: "./fonts/PlusJakartaSans-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/PlusJakartaSans-Bold.woff2",
+      weight: "600 800",
+      style: "normal",
+    },
+  ],
   variable: "--font-plus-jakarta",
-  display: "swap",
+  display: "optional",
+  preload: true,
 });
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "./fonts/InstrumentSerif-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/InstrumentSerif-Italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-instrument-serif",
-  display: "swap",
+  fallback: ["Georgia"],
+  adjustFontFallback: "Times New Roman",
+  display: "optional",
+  preload: true,
 });
 
 export const metadata: Metadata = createSiteMetadata();
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#f8f5ef" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${instrumentSerif.variable}`}
+    >
       <head>
         <StructuredData />
       </head>
-      <body className="min-h-screen font-sans">
-        <ThemeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
-          >
-            Skip to main content
-          </a>
-          <Navigation />
-          <main id="main-content">{children}</main>
-          <Footer />
-          <Toaster
-            theme="dark"
-            position="bottom-right"
-            toastOptions={{
-              style: {
-                background: "var(--surface-elevated)",
-                border: "1px solid var(--border-strong)",
-                color: "var(--foreground)",
-              },
-            }}
-          />
-          <Analytics />
-        </ThemeProvider>
+      <body className="min-h-screen font-sans quiet-site">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Navigation />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        {process.env.VERCEL_ENV === "production" ? <Analytics /> : null}
       </body>
     </html>
   );

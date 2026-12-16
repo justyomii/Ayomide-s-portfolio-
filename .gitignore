@@ -37,3 +37,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Separate production verification build
+/.next-production/
+/.vercel/
+
+/artifacts/
+/public/__responsive-preview.html
