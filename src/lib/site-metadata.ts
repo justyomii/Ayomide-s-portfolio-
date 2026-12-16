@@ -15,10 +15,10 @@ export function createSiteMetadata(): Metadata {
     process.env.VERCEL_ENV !== "preview" &&
     process.env.NODE_ENV === "production";
   const socialImage = {
-    url: `${siteUrl}/opengraph-image`,
+    url: `${siteUrl}/opengraph-image?v=work-index-20261216`,
     width: 1200,
     height: 630,
-    alt: `${site.name} — Virtual assistant`,
+    alt: `${site.name} — Virtual assistant. Selected work: Paladin's Hub, KD Essence and Phoenix.`,
   };
 
   return {
