@@ -28,3 +28,12 @@ Development server: http://localhost:3000/
 ## Publication
 
 This version has NOT replaced the hosted preview or live site. User requested desktop and mobile screenshots before deployment. Review screenshots are in `docs/previews/work-index/`.
+
+## Subsequent polish pass
+
+- Added persistent light/dark switch using a scoped theme attribute, plus restrained page-entry, hover and color transitions. Reduced-motion disables these transitions.
+- Added official KD Essence and Gloam assets; brand provenance in `public/brands/SOURCES.md`. KD Essence has an authentic public-site screenshot. Other cases use labelled workflow diagrams, not fabricated client evidence.
+- Added tool logos to case pages and `/contact` with booking, direct email, validation, and an email-draft fallback when server email settings are absent. Automatic EmailJS delivery remains supported when configured. No real email or booking was sent during verification.
+- Production build passed (same four unrelated existing ESLint warnings). Verified dark persistence across reload and routes, all three case navigation steps, contact handoff, empty/complete form validation, media loads, CV HTTP 200 and invalid API payload HTTP 400.
+- Rechecked 320, 390, 768, 1024, 1440px: no horizontal overflow. First row ends at y=679 at390px; all three rows end at y=795 at1440px.
+- New screenshots in `docs/previews/polish/`. Local production preview remains http://localhost:3002/ . Hosted deployment unchanged.

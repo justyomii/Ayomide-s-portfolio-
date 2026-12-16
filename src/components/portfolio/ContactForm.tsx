@@ -5,7 +5,11 @@ import { canSubmitFromClient, markClientSubmit } from "@/lib/contact-client";
 
 import { serviceOptions } from "@/lib/contact-services";
 
-export function ContactForm() {
+export function ContactForm({
+  delivery = "server",
+}: {
+  delivery?: "server" | "email";
+}) {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -14,6 +18,17 @@ export function ContactForm() {
     event.preventDefault();
     if (status === "sending") return;
     const form = event.currentTarget;
+    if (delivery === "email") {
+      const data = Object.fromEntries(new FormData(form));
+      const subject = `Portfolio enquiry — ${String(data.service)}`;
+      const body = `${String(data.message)}\n\nFrom: ${String(data.name)}\nReply to: ${String(data.email)}`;
+      window.location.href = `mailto:adeyiephrathah@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus("success");
+      setMessage(
+        "Your email draft is ready to open in your email app. Review it and press Send there. If it didn’t open, use the email address above.",
+      );
+      return;
+    }
     const check = canSubmitFromClient();
     if (!check.allowed) {
       setStatus("error");
@@ -44,7 +59,7 @@ export function ContactForm() {
       form.reset();
       setStatus("success");
       setMessage(
-        "Thank you — your message is on its way. I’ll reply within 24 hours.",
+        "Thank you — your message has been sent. I’ll reply by email.",
       );
     } catch {
       setStatus("error");
@@ -62,8 +77,19 @@ export function ContactForm() {
       aria-label="Send Ayomide a message"
       aria-busy={status === "sending"}
     >
-      <p className="eyebrow">Or leave me a note</p>
-      <noscript><p>Please email adeyiephrathah@gmail.com directly. This form needs JavaScript to send your message.</p></noscript>
+      <h2 className="form-title">Or write a little about it.</h2>
+      {delivery === "email" && (
+        <p className="form-delivery-note">
+          This prepares a draft in your email app, ready for you to review and
+          send.
+        </p>
+      )}
+      <noscript>
+        <p>
+          Please email adeyiephrathah@gmail.com directly. This form needs
+          JavaScript to send your message.
+        </p>
+      </noscript>
       <div className="form-row">
         <div>
           <label htmlFor="contact-name">Your name</label>
@@ -124,7 +150,11 @@ export function ContactForm() {
         disabled={status === "sending"}
         type="submit"
       >
-        {status === "sending" ? "Sending your note…" : "Send message"}
+        {status === "sending"
+          ? "Sending your note…"
+          : delivery === "email"
+            ? "Open email draft"
+            : "Send message"}
         <span aria-hidden="true">↗</span>
       </button>
       <div

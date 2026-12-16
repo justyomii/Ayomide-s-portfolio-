@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ProjectMark } from "@/components/portfolio/ProjectMark";
 import { certifications } from "@/lib/content";
 import { experience, selectedProjects } from "@/lib/portfolio-work";
 import { SampleWorkflow } from "@/components/portfolio/SampleWorkflow";
@@ -23,7 +25,7 @@ export function Portfolio() {
             </span>
           </div>
           <ol className="work-rows">
-            {selectedProjects.map((project, index) => (
+            {selectedProjects.map((project) => (
               <li key={project.id}>
                 <Link
                   prefetch={false}
@@ -31,7 +33,7 @@ export function Portfolio() {
                   href={`/work/${project.id}`}
                 >
                   <span className="work-number" aria-hidden="true">
-                    0{index + 1}
+                    <ProjectMark id={project.id} />
                   </span>
                   <div className="work-identity">
                     <h3>{project.title}</h3>
@@ -59,7 +61,27 @@ export function Portfolio() {
           <ol className="slim-timeline">
             {experience.map((item) => (
               <li key={item.company}>
-                <h3>{item.company}</h3>
+                <h3 className="company-name">
+                  {item.company === "Gloam" && (
+                    <span className="gloam-logo">
+                      <Image
+                        className="logo-light"
+                        src="/brands/gloam.svg"
+                        alt=""
+                        width={24}
+                        height={24}
+                      />
+                      <Image
+                        className="logo-dark"
+                        src="/brands/gloam-white.svg"
+                        alt=""
+                        width={24}
+                        height={24}
+                      />
+                    </span>
+                  )}
+                  {item.company}
+                </h3>
                 <p>
                   {item.role}
                   {item.company === "Gloam" ? (

@@ -50,6 +50,9 @@ export function IdentityRail({ home = false }: { home?: boolean }) {
           Email Ayomide <span aria-hidden="true">↗</span>
         </a>
       </nav>
+      <Link className="rail-contact" href="/contact">
+        Work with me <span aria-hidden="true">↗</span>
+      </Link>
       <p className="identity-note">Working hours agreed per engagement.</p>
     </aside>
   );

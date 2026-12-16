@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { selectedProjects } from "@/lib/portfolio-work";
+import { ProjectVisual } from "@/components/portfolio/ProjectVisual";
+import { ProjectMark, ToolMark } from "@/components/portfolio/ProjectMark";
 import { PortfolioFrame } from "@/components/portfolio/PortfolioFrame";
 import { getSiteUrl } from "@/lib/site-metadata";
 
@@ -58,7 +60,10 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="eyebrow">
             {project.role} · {project.tags.join(" / ")}
           </p>
-          <h1>{project.title}</h1>
+          <div className="case-title-line">
+            <ProjectMark id={project.id} />
+            <h1>{project.title}</h1>
+          </div>
           <p className="case-lead">{project.summary}</p>
         </header>
         <dl className="case-facts">
@@ -75,6 +80,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <dd>{project.changed}</dd>
           </div>
         </dl>
+        <ProjectVisual id={project.id} />
         <section className="case-ownership" aria-labelledby="ownership">
           <h2 id="ownership">What I owned</h2>
           <ul>
@@ -128,7 +134,9 @@ export default async function CaseStudyPage({ params }: Props) {
               <h2>Tools used</h2>
               <ul>
                 {project.caseStudy.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
+                  <li key={tool}>
+                    <ToolMark name={tool} />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -157,7 +165,7 @@ export default async function CaseStudyPage({ params }: Props) {
           >
             Next: {next.title} <span aria-hidden="true">↗</span>
           </Link>
-          <Link prefetch={false} className="text-link" href="/#contact">
+          <Link prefetch={false} className="text-link" href="/contact">
             Contact Ayomide <span aria-hidden="true">↗</span>
           </Link>
         </nav>

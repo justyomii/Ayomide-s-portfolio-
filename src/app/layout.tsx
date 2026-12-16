@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { StructuredData } from "@/components/StructuredData";
 import { createSiteMetadata } from "@/lib/site-metadata";
 import "./globals.css";
@@ -53,18 +54,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <StructuredData />
       </head>
       <body className="min-h-screen font-sans quiet-site">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
+        <ThemeProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
+        </ThemeProvider>
         {process.env.VERCEL_ENV === "production" ? <Analytics /> : null}
       </body>
     </html>

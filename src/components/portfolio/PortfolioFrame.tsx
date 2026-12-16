@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { IdentityRail } from "./IdentityRail";
 import { site } from "@/lib/content";
 
@@ -10,11 +12,17 @@ export function PortfolioFrame({
 }) {
   return (
     <div className="index-shell">
+      <div className="portfolio-tools">
+        <ThemeToggle />
+      </div>
       <IdentityRail home={home} />
       <div className="index-main">
         {children}
         <footer id="contact" className="index-footer" tabIndex={-1}>
           <p>Have a role or project in mind?</p>
+          <Link href="/contact">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </Link>
           <a href={`mailto:${site.email}`}>
             Email <span aria-hidden="true">↗</span>
           </a>

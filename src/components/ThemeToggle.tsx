@@ -7,23 +7,24 @@ import { useEffect, useState } from "react";
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-
   useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    return <span className="inline-block h-9 w-9" aria-hidden />;
-  }
-
-  const isDark = theme === "dark";
-
+  const isDark = mounted && theme === "dark";
   return (
     <button
       type="button"
+      disabled={!mounted}
+      className="theme-toggle"
+      aria-label="Dark mode"
+      role="switch"
+      aria-checked={isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-9 w-9 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+      {isDark ? (
+        <Sun size={17} aria-hidden="true" />
+      ) : (
+        <Moon size={17} aria-hidden="true" />
+      )}
+      <span>{isDark ? "Light" : "Dark"}</span>
     </button>
   );
 }
