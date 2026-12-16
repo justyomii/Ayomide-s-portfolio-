@@ -101,6 +101,14 @@
   width: 100%;
   height: 100%;
 }
+.gift-loading {
+  display: grid;
+  place-items: center;
+  color: #d8bfa3;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+}
 .gift-scene-fallback {
   padding: 120px 0;
   font-family: Georgia, serif;
@@ -138,6 +146,11 @@
 .gift-primary:hover {
   background: #f8e7c9;
   transform: translateY(-2px);
+}
+.gift-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
 }
 .gift-audio-note {
   font-size: 0.75rem;

@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { StructuredData } from "@/components/StructuredData";
 import { createSiteMetadata } from "@/lib/site-metadata";
+import { anniversaryBootScript, anniversaryBootStyles } from "@/lib/anniversary-window";
 import "./globals.css";
 import "./portfolio.css";
 
@@ -58,6 +59,8 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${instrumentSerif.variable}`}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: anniversaryBootStyles }} />
+        <script dangerouslySetInnerHTML={{ __html: anniversaryBootScript }} />
         <StructuredData />
       </head>
       <body className="min-h-screen font-sans quiet-site">

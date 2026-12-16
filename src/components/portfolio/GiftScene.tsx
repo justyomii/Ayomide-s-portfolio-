@@ -15,9 +15,11 @@ const smooth = (v: number) => {
 export default function GiftScene({
   stage,
   reduced,
+  onReady,
 }: {
   stage: Stage;
   reduced: boolean;
+  onReady: () => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef(stage);
@@ -38,6 +40,7 @@ export default function GiftScene({
       });
     } catch {
       setUnavailable(true);
+      onReady();
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -380,6 +383,7 @@ export default function GiftScene({
       openingAt: number | null = null,
       unfoldingAt: number | null = null;
     const start = performance.now();
+    let firstFrame = true;
     function render(now: number) {
       const current = stageRef.current;
       if (current !== "sealed" && openingAt === null) openingAt = now;
@@ -420,6 +424,10 @@ export default function GiftScene({
         mesh.rotation.set(i + t * 3, t * ((i % 3) + 1), t * 2 + i);
       });
       renderer.render(scene, camera);
+      if (firstFrame) {
+        firstFrame = false;
+        onReady();
+      }
       frame = requestAnimationFrame(render);
     }
     frame = requestAnimationFrame(render);
@@ -440,7 +448,7 @@ export default function GiftScene({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [reduced]);
+  }, [reduced, onReady]);
   return (
     <div ref={hostRef} className="gift-webgl" aria-hidden="true">
       {unavailable && (

@@ -9,7 +9,10 @@ import dynamic from "next/dynamic";
 import { anniversaryLetter } from "@/lib/anniversary-letter";
 import "./anniversary-intro.css";
 
-const GiftScene = dynamic(() => import("./GiftScene"), { ssr: false });
+function GiftLoading() {
+  return <div className="gift-webgl gift-loading" role="status"><span>Preparing something special…</span></div>;
+}
+const GiftScene = dynamic(() => import("./GiftScene"), { ssr: false, loading: GiftLoading });
 
 type Stage = "sealed" | "opening" | "card" | "unfolding" | "reading";
 export function AnniversaryIntro() {
@@ -22,12 +25,39 @@ export function AnniversaryIntro() {
   const [reduced, setReduced] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const handleSceneReady = useCallback(() => setSceneReady(true), []);
+  const mutedByUser = useRef(false);
+
+  const playMusic = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || !audio.paused || mutedByUser.current) return;
+    audio.volume = 0.22;
+    try {
+      await audio.play();
+      if (!dialogRef.current?.open || mutedByUser.current) audio.pause();
+      else {
+        setPlaying(true);
+        setMusicError(false);
+        setAutoplayBlocked(false);
+      }
+    } catch (error) {
+      setPlaying(false);
+      if (error instanceof DOMException && error.name === "NotAllowedError") {
+        setAutoplayBlocked(true);
+      } else if (dialogRef.current?.open) {
+        setMusicError(true);
+      }
+    }
+  }, []);
 
   const finish = useCallback(() => {
     if (!dialogRef.current?.open) return;
     audioRef.current?.pause();
     setPlaying(false);
     dialogRef.current.close();
+    delete document.documentElement.dataset.anniversaryIntro;
     setActive(false);
     try {
       sessionStorage.setItem(ANNIVERSARY_SESSION_KEY, "seen");
@@ -49,14 +79,21 @@ export function AnniversaryIntro() {
     } catch {
       /* Storage is optional. */
     }
-    if (!preview && (!isAnniversaryWindow(Date.now()) || seen)) return;
+    if (!preview && (!isAnniversaryWindow(Date.now()) || seen)) {
+      delete document.documentElement.dataset.anniversaryIntro;
+      return;
+    }
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const dialog = dialogRef.current;
     const audio = audioRef.current;
-    if (!dialog?.showModal) return;
+    if (!dialog?.showModal) {
+      delete document.documentElement.dataset.anniversaryIntro;
+      return;
+    }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialog.showModal();
+    document.documentElement.dataset.anniversaryIntro = "active";
     setActive(true);
     const restoreScroll = () => {
       document.body.style.overflow = previousOverflow;
@@ -66,9 +103,14 @@ export function AnniversaryIntro() {
       audio?.pause();
       dialog.removeEventListener("close", restoreScroll);
       dialog.close();
+      delete document.documentElement.dataset.anniversaryIntro;
       restoreScroll();
     };
   }, []);
+
+  useEffect(() => {
+    if (active) void playMusic();
+  }, [active, playMusic]);
 
   useEffect(() => {
     if (stage !== "opening" && stage !== "unfolding") return;
@@ -89,24 +131,6 @@ export function AnniversaryIntro() {
     }
   }, [stage]);
 
-  async function playMusic() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = 0.22;
-    try {
-      await audio.play();
-      // A pending play request must not restart sound after the dialog closes.
-      if (!dialogRef.current?.open) audio.pause();
-      else {
-        setPlaying(true);
-        setMusicError(false);
-      }
-    } catch {
-      setPlaying(false);
-      setMusicError(true);
-    }
-  }
-
   function openGift() {
     void playMusic();
     setStage(reduced ? "reading" : "opening");
@@ -119,6 +143,13 @@ export function AnniversaryIntro() {
       data-stage={stage}
       data-reduced={reduced}
       aria-labelledby="anniversary-title"
+      onClickCapture={(event) => {
+        const target = event.target as HTMLElement;
+        if (!target.closest(".gift-music, .gift-skip")) void playMusic();
+      }}
+      onKeyDownCapture={(event) => {
+        if ((event.key === "Enter" || event.key === " ") && !(event.target as HTMLElement).closest(".gift-music, .gift-skip")) void playMusic();
+      }}
       onCancel={(event) => {
         event.preventDefault();
         finish();
@@ -126,29 +157,33 @@ export function AnniversaryIntro() {
     >
       <audio
         ref={audioRef}
-        src="/gift/cant-help-falling-in-love.mp3"
+        src={active ? "/gift/cant-help-falling-in-love.mp3" : undefined}
         loop
-        preload="none"
+        preload={active ? "auto" : "none"}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
       />
       <div className="gift-toolbar">
         <span className="gift-date">16 December · For Ayomide</span>
         <div className="gift-controls">
-          {stage !== "sealed" && (
             <button
               type="button"
               className="gift-music"
               aria-pressed={playing}
               onClick={() => {
                 if (playing) {
+                  mutedByUser.current = true;
                   audioRef.current?.pause();
                   setPlaying(false);
-                } else void playMusic();
+                } else {
+                  mutedByUser.current = false;
+                  void playMusic();
+                }
               }}
             >
               <span aria-hidden="true">{playing ? "♫" : "♪"}</span>{" "}
               {playing ? "Mute music" : "Play music"}
             </button>
-          )}
           <button type="button" className="gift-skip" onClick={finish}>
             Skip to portfolio <span aria-hidden="true">↗</span>
           </button>
@@ -162,7 +197,7 @@ export function AnniversaryIntro() {
             <br />
             <em>my love.</em>
           </h2>
-          {active && <GiftScene stage={stage} reduced={reduced} />}
+          {active ? <GiftScene stage={stage} reduced={reduced} onReady={handleSceneReady} /> : <GiftLoading />}
           <div className="gift-stage-action">
             {stage === "sealed" && (
               <>
@@ -170,13 +205,14 @@ export function AnniversaryIntro() {
                 <button
                   type="button"
                   className="gift-primary"
+                  disabled={!sceneReady}
                   autoFocus
                   onClick={openGift}
                 >
-                  Open your gift <span aria-hidden="true">↗</span>
+                  {sceneReady ? "Open your gift" : "Preparing your gift…"} <span aria-hidden="true">↗</span>
                 </button>
                 <span className="gift-audio-note">
-                  Best enjoyed with sound on
+                  {autoplayBlocked ? "Tap anywhere to start the music" : "Best enjoyed with sound on"}
                 </span>
               </>
             )}
