@@ -1,5 +1,7 @@
 # Quiet Authority portfolio preview
 
+This records the earlier design pass. See [the Dots review shipping notes](hiring-review-shipping.md) for the current implementation and verification results.
+
 Prepared 16 December 2026 on `codex/quiet-authority-portfolio`. The live ayoadeyi.xyz deployment has not been changed.
 
 ## Design and content

@@ -13,14 +13,12 @@ export const site = {
   location: "Nigeria",
   timezone: "Flexible with European hours",
   copyright: "© 2026 Ephrathah Adeyi Ayomide",
-  tagline: "Nigeria · Remote · European hours",
+  tagline: "Nigeria · Remote",
 } as const;
 
 export const navLinks = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Packages", href: "#packages" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -29,7 +27,7 @@ export const navLinks = [
 export const availability = {
   state: "open" as "open" | "limited" | "closed",
   label: "Accepting new clients",
-  detail: "European mornings · 1–2 slots open",
+  detail: "Nigeria · WAT (UTC+1) · Hours agreed per engagement",
 } as const;
 
 export const hero = {
@@ -41,11 +39,7 @@ export const hero = {
     "I run inbox, calendar, travel, and daily operations for founders and small teams — so you stay focused on the work only you can do.",
   primaryCta: { label: "See selected work", href: "#work" },
   bookCta: { label: "Book a 15-min call", href: site.calendly },
-  stats: [
-    { value: "3+", label: "years supporting founders" },
-    { value: "5", label: "core service areas" },
-    { value: "24h", label: "reply window" },
-  ],
+  stats: [] as { value: string; label: string }[],
 } as const;
 
 export const about = {
@@ -73,27 +67,32 @@ export const expertise = {
   items: [
     {
       title: "Inbox & email",
-      description: "Triage, draft replies, and surface only what needs your decision.",
+      description:
+        "Triage, draft replies, and surface only what needs your decision.",
       tools: ["Gmail", "Outlook", "Notion"],
     },
     {
       title: "Calendar & travel",
-      description: "Scheduling, itineraries, bookings, and confirmations filed before you move.",
+      description:
+        "Scheduling, itineraries, bookings, and confirmations filed before you move.",
       tools: ["Google Calendar", "Calendly", "TripIt"],
     },
     {
       title: "Operations",
-      description: "Client notes, order tracking, SOPs, and the admin that keeps things moving.",
+      description:
+        "Client notes, order tracking, SOPs, and the admin that keeps things moving.",
       tools: ["Notion", "Google Workspace", "Airtable"],
     },
     {
       title: "Social & community",
-      description: "Content planning, posting, replies, and consistent brand voice.",
+      description:
+        "Content planning, posting, replies, and consistent brand voice.",
       tools: ["Instagram", "Canva", "Discord"],
     },
     {
       title: "Research",
-      description: "Vendor research, competitive notes, and tasks that clear your queue.",
+      description:
+        "Vendor research, competitive notes, and tasks that clear your queue.",
       tools: ["Google Sheets", "Notion", "Perplexity"],
     },
   ],
@@ -128,13 +127,12 @@ export const work = {
       tags: ["Skincare", "Perfume"],
       summary:
         "Built the visual identity, content rhythm, and launch assets that took KD Essence from zero to a cohesive social presence.",
-      metrics: [
-        { value: "0→launch", label: "brand system from scratch" },
-        { value: "3", label: "product launches supported" },
-        { value: "Weekly", label: "posting cadence held" },
-      ],
+      metrics: [] as { value: string; label: string }[],
       links: [
-        { label: "@shopwithkdessence", href: "https://instagram.com/shopwithkdessence" },
+        {
+          label: "@shopwithkdessence",
+          href: "https://instagram.com/shopwithkdessence",
+        },
         { label: "kdessence.vercel.app", href: "https://kdessence.vercel.app" },
       ],
       caseStudy: {
@@ -150,8 +148,8 @@ export const work = {
         ],
         results: [
           "Consistent visual identity across every customer touchpoint",
-          "Weekly posting cadence held without founder involvement",
-          "Three product launches shipped with coordinated assets",
+          "Maintained a weekly content calendar",
+          "Coordinated assets for product launches",
           "Active Instagram at @shopwithkdessence",
         ],
         tools: ["Instagram", "Canva", "Notion", "Vercel"],
@@ -164,11 +162,7 @@ export const work = {
       tags: ["Web3"],
       summary:
         "Held Watcher, Keeper, and Social Media Manager roles for a Web3 community — steady communication through a fast-moving environment.",
-      metrics: [
-        { value: "3", label: "roles held simultaneously" },
-        { value: "24/7", label: "moderation coverage in shifts" },
-        { value: "Zero", label: "escalations missed on shift" },
-      ],
+      metrics: [] as { value: string; label: string }[],
       caseStudy: {
         overview:
           "Phoenix operates in rapid, high-uncertainty conditions where community sentiment can shift in minutes. I held multiple roles under the alias Kardeeah, keeping communication steady through volatile stretches.",
@@ -196,11 +190,7 @@ export const work = {
       tags: ["Marketplace"],
       summary:
         "Coordinated orders and daily operations for a student delivery marketplace — fewer dropped handoffs, clearer status for everyone in the flow.",
-      metrics: [
-        { value: "3-way", label: "student · vendor · customer handoffs" },
-        { value: "Daily", label: "operations run without micromanagement" },
-        { value: "0", label: "founder-side firefighting on comms" },
-      ],
+      metrics: [] as { value: string; label: string }[],
       caseStudy: {
         overview:
           "Paladin's Hub connects students to on-demand delivery. I handled order flow, status tracking, and the day-to-day coordination that kept students, vendors, and customers all on the same page.",
@@ -214,7 +204,7 @@ export const work = {
         ],
         results: [
           "Fewer missed handoffs across the order flow",
-          "Operations running without founder micromanagement",
+          "Order status and follow-ups recorded in one place",
           "Clear communication channels for every stakeholder",
           "Documented processes that made continuity easy",
         ],
@@ -231,27 +221,7 @@ export const testimonials = {
   label: "Testimonials",
   headline: "In their words",
   lead: "A few words from the founders I've worked with.",
-  items: [
-    {
-      quote:
-        "Ayomide runs our community like it's her own. She catches things we'd miss, keeps the tone steady, and only pulls us in when a decision actually needs us.",
-      author: "Phoenix team lead",
-      role: "Web3 community",
-      // TODO: replace with real attribution + optional avatar
-    },
-    {
-      quote:
-        "She built our content system from scratch and held the posting rhythm week after week. We stopped worrying about Instagram and started seeing traction.",
-      author: "KD Essence founder",
-      role: "Skincare & perfume brand",
-    },
-    {
-      quote:
-        "Orders stopped falling through the cracks the week she started. Customers, vendors, and students all knew where their order stood, without me chasing anyone.",
-      author: "Paladin's Hub founder",
-      role: "Student delivery marketplace",
-    },
-  ],
+  items: [] as { quote: string; author: string; role: string }[],
 } as const;
 
 // Engagement shapes — no prices. Scope and rate are set on the discovery call.
@@ -293,7 +263,7 @@ export const process = {
     {
       title: "Discovery",
       description:
-        "One call to align on priorities, tools, and what \"done\" looks like. You leave with a written scope and a start date.",
+        'One call to align on priorities, tools, and what "done" looks like. You leave with a written scope and a start date.',
       artifact: "Written scope + start date",
     },
     {

@@ -16,6 +16,10 @@ export function Navigation() {
           buttonRef.current?.focus();
         }
       }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          setOpen(false);
+      }}
     >
       <nav className="wrap header-inner" aria-label="Main navigation">
         <Link
@@ -27,26 +31,25 @@ export function Navigation() {
           ayomide<span aria-hidden="true">.</span>
         </Link>
         <div className="desktop-nav">
-          {navLinks
-            .filter((link) => link.href !== "#contact")
-            .map((link) => (
-              <Link prefetch={false} key={link.href} href={`/${link.href}`}>
-                {link.label === "Packages" ? "Work together" : link.label}
-              </Link>
-            ))}
+          {navLinks.map((link) => (
+            <Link prefetch={false} key={link.href} href={`/${link.href}`}>
+              {link.label}
+            </Link>
+          ))}
         </div>
         <div className="header-actions">
-          <Link
-            prefetch={false}
-            className="cv-link"
-            href={site.resumeUrl}
-            download
+          <a className="cv-link" href={site.resumeUrl} download>
+            <span className="cv-long">Download </span>CV{" "}
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            className="header-book"
+            href={site.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            CV <span aria-hidden="true">↓</span>
-          </Link>
-          <Link prefetch={false} className="header-contact" href="/#contact">
-            Let’s talk <span aria-hidden="true">↗</span>
-          </Link>
+            Book a call <span aria-hidden="true">↗</span>
+          </a>
           <button
             ref={buttonRef}
             className="menu-button"
@@ -77,14 +80,14 @@ export function Navigation() {
             <span aria-hidden="true">↗</span>
           </Link>
         ))}
-        <Link
-          prefetch={false}
-          href={site.resumeUrl}
-          download
+        <a
+          href={site.calendly}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => setOpen(false)}
         >
-          Download CV <span aria-hidden="true">↓</span>
-        </Link>
+          Book a call <span aria-hidden="true">↗</span>
+        </a>
       </nav>
     </header>
   );

@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayoadeyi.xyz";
+import { site } from "@/lib/content";
 
 export default function robots(): MetadataRoute.Robots {
+  if (
+    process.env.VERCEL_ENV === "preview" ||
+    process.env.NODE_ENV !== "production"
+  ) {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${site.portfolioUrl}/sitemap.xml`,
   };
 }

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { work } from "@/lib/content";
+import { work, site } from "@/lib/content";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayoadeyi.xyz";
+const siteUrl = site.portfolioUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

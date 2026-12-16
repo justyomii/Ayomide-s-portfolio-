@@ -2,15 +2,24 @@ import type { Metadata } from "next";
 import { site } from "@/lib/content";
 
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? site.portfolioUrl;
+  return site.portfolioUrl;
 }
 
 const title = `${site.name} | ${site.title}`;
 const description =
-  "Executive virtual assistant for founders. Inbox, calendar, travel, and operations handled with care. Based in Nigeria, remote, aligned to European hours.";
+  "Executive virtual assistant for founders. Inbox, calendar, travel, and operations handled with care. Based in Nigeria, remote, available for remote engagements.";
 
 export function createSiteMetadata(): Metadata {
   const siteUrl = getSiteUrl();
+  const indexable =
+    process.env.VERCEL_ENV !== "preview" &&
+    process.env.NODE_ENV === "production";
+  const socialImage = {
+    url: `${siteUrl}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: `${site.name} — Virtual assistant`,
+  };
 
   return {
     metadataBase: new URL(siteUrl),
@@ -28,7 +37,6 @@ export function createSiteMetadata(): Metadata {
       "operations support",
       "travel coordination",
       "inbox management",
-      "European timezone assistant",
       "ALX virtual assistant",
     ],
     authors: [{ name: site.name, url: siteUrl }],
@@ -47,20 +55,22 @@ export function createSiteMetadata(): Metadata {
       locale: "en_US",
       url: siteUrl,
       siteName: site.name,
+      images: [socialImage],
       title,
       description,
     },
     twitter: {
       card: "summary_large_image",
+      images: [socialImage],
       title,
       description,
     },
     robots: {
-      index: true,
-      follow: true,
+      index: indexable,
+      follow: indexable,
       googleBot: {
-        index: true,
-        follow: true,
+        index: indexable,
+        follow: indexable,
         "max-image-preview": "large",
         "max-snippet": -1,
       },

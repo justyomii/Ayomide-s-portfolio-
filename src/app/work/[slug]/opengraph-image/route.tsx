@@ -1,18 +1,24 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
-import { work, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import { selectedProjects } from "@/lib/portfolio-work";
 
-export const alt = "Selected work by Ephrathah Adeyi Ayomide";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
+export const dynamic = "force-static";
+export function generateStaticParams() {
+  return selectedProjects.map((item) => ({ slug: item.id }));
+}
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function GET(
+  _request: Request,
+  {
+    params,
+  }: {
+    params: Promise<{ slug: string }>;
+  },
+) {
   const { slug } = await params;
-  const project = work.items.find((item) => item.id === slug);
+  const project = selectedProjects.find((item) => item.id === slug);
   if (!project) notFound();
   return new ImageResponse(
     <div

@@ -8,7 +8,7 @@ export const ogImageAlt = `${site.name} | ${site.title}`;
 
 export async function buildOgImage() {
   const profileBuffer = await readFile(
-    join(process.cwd(), "public/images/profile.jpg"),
+    join(process.cwd(), "public/images/ayomide-social.jpg"),
   );
   const profileSrc = `data:image/jpeg;base64,${profileBuffer.toString("base64")}`;
 

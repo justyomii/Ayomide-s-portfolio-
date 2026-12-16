@@ -1,7 +1,7 @@
 import { site } from "@/lib/content";
 
 export function StructuredData() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayoadeyi.xyz";
+  const siteUrl = site.portfolioUrl;
 
   const jsonLd = {
     "@context": "https://schema.org",
