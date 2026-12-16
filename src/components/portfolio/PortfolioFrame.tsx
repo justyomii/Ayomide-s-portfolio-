@@ -1,0 +1,31 @@
+import { IdentityRail } from "./IdentityRail";
+import { site } from "@/lib/content";
+
+export function PortfolioFrame({
+  children,
+  home = false,
+}: {
+  children: React.ReactNode;
+  home?: boolean;
+}) {
+  return (
+    <div className="index-shell">
+      <IdentityRail home={home} />
+      <div className="index-main">
+        {children}
+        <footer id="contact" className="index-footer" tabIndex={-1}>
+          <p>Have a role or project in mind?</p>
+          <a href={`mailto:${site.email}`}>
+            Email <span aria-hidden="true">↗</span>
+          </a>
+          <a href={site.calendly} target="_blank" rel="noopener noreferrer">
+            Book a call <span aria-hidden="true">↗</span>
+          </a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </footer>
+      </div>
+    </div>
+  );
+}

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import { Footer } from "@/components/Footer";
-import { Navigation } from "@/components/Navigation";
 import { StructuredData } from "@/components/StructuredData";
 import { createSiteMetadata } from "@/lib/site-metadata";
 import "./globals.css";
@@ -22,7 +20,7 @@ const plusJakarta = localFont({
     },
   ],
   variable: "--font-plus-jakarta",
-  display: "optional",
+  display: "swap",
   preload: true,
 });
 const instrumentSerif = localFont({
@@ -41,7 +39,7 @@ const instrumentSerif = localFont({
   variable: "--font-instrument-serif",
   fallback: ["Georgia"],
   adjustFontFallback: "Times New Roman",
-  display: "optional",
+  display: "swap",
   preload: true,
 });
 
@@ -64,11 +62,9 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Navigation />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
         {process.env.VERCEL_ENV === "production" ? <Analytics /> : null}
       </body>
     </html>

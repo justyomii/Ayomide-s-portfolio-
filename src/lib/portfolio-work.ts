@@ -5,6 +5,7 @@ import { work } from "@/lib/content";
 const notes = {
   "paladins-hub": {
     role: "Operations coordination",
+    indexOutcome: "Kept student, vendor, and customer handoffs in sync.",
     summary:
       "Keeping student, vendor and customer handoffs connected in a delivery marketplace.",
     owned:
@@ -18,7 +19,9 @@ const notes = {
     ],
   },
   "kd-essence": {
-    role: "Content & launch coordination",
+    role: "Launch coordination",
+    indexOutcome:
+      "Built a weekly content calendar and coordinated launch assets.",
     summary:
       "Organising a content calendar and coordinating launch assets for a skincare and perfume brand.",
     owned:
@@ -33,6 +36,7 @@ const notes = {
   },
   phoenix: {
     role: "Community operations",
+    indexOutcome: "Maintained moderation standards and documented decisions.",
     summary:
       "Moderating discussions, coordinating updates and documenting community decisions across Discord and X.",
     owned:
