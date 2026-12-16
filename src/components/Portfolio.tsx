@@ -74,8 +74,8 @@ export function Portfolio() {
         <figure className="hero-portrait">
           <div className="portrait-frame">
             <Image
-              src="/images/ayomide-portrait.webp"
-              alt="Ephrathah Adeyi Ayomide"
+              src="/images/ayomide-yellow-portrait.webp"
+              alt="Ephrathah Adeyi Ayomide wearing glasses and a yellow shirt"
               fill
               priority
               sizes="(max-width: 600px) 42vw, (max-width: 900px) 36vw, 420px"

@@ -1982,9 +1982,12 @@ details[open] .details-icon::after {
 }
 .portrait-frame {
   aspect-ratio: 4/5.25;
+  overflow: hidden;
 }
 .portrait-frame img {
   object-position: 50% 42%;
+  transform: scale(1.25);
+  transform-origin: 60% 55%;
 }
 .hero-portrait figcaption {
   font-size: 11px;

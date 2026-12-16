@@ -6,7 +6,7 @@ Prepared 16 December 2026 on `codex/quiet-authority-portfolio`. The live ayoadey
 
 - Ivory, ink, and burgundy palette with locally hosted Instrument Serif and Plus Jakarta Sans.
 - Larger body copy (16–18px), navigation (14–16px), clearer headings, consistent section spacing, and 44px navigation targets.
-- User-supplied orange-shirt portrait in the hero and smiling yellow-shirt portrait in About. Optimized WebP assets with metadata removed; originals unchanged.
+- User-supplied yellow-shirt portraits in the hero and About, following the user's preferred brighter photographs. Optimized WebP assets with metadata removed; originals unchanged.
 - Gloam experience added from the user's screenshot: Community Operations Manager, contract, Nigeria, October–December 2026, previous role.
 - Existing work, testimonials, services, packages, credentials, and contact information retained. Three full case-study routes with individual sharing images.
 - Project artwork explicitly labelled as a visual placeholder until real assets are available.
@@ -24,7 +24,7 @@ References reviewed: [Meng To](https://mengto.com/) and [Ceddc](https://ceddc.ch
 
 ## Lighthouse
 
-Local production server, Lighthouse 13.5.0, simulated mobile, 16 December 2026. This is a lab result, not a field measurement or an audit of the protected Vercel URL. The only subsequent change adds a 44px minimum width to navigation targets.
+Local production server, Lighthouse 13.5.0, simulated mobile, 16 December 2026. This is a lab result, not a field measurement or an audit of the protected Vercel URL. Subsequent changes add a 44px minimum width to navigation targets and replace the hero photograph with the preferred yellow-shirt portrait; these scores predate that photo change.
 
 | Category | Score |
 | --- | ---: |
@@ -39,7 +39,7 @@ Local report: `artifacts/quiet-authority/lighthouse-mobile.report.html`; JSON an
 
 ## Deployment and remaining items
 
-Preview project: `ayomide-quiet-authority-preview`, Duke's Team. Deployment: `dpl_818wTc6Dn5KQNp6LxK4wU37vXpGM`. URL: https://ayomide-quiet-authority-preview-pi9gfmmqk-duke-s-team.vercel.app. Preview protection remains enabled; use the temporary share link supplied in chat. The isolated preview excludes unrelated personal anniversary/letter pages and media; those remain in the repository.
+Preview project: `ayomide-quiet-authority-preview`, Duke's Team. Deployment: `dpl_Frrw8nyc8gXkh5jk5tCPoq8YR6iE`. URL: https://ayomide-quiet-authority-preview-bul5zl2h2-duke-s-team.vercel.app. Preview protection remains enabled; use the temporary share link supplied in chat. The isolated preview excludes unrelated personal anniversary/letter pages and media; those remain in the repository.
 
 Vercel classified the first new-project deployment as production despite an explicit preview request. It was cancelled before becoming ready. Subsequent deployments are verified preview targets, without production aliases. The original domain and live project were not touched.
 
